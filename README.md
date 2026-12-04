@@ -420,7 +420,7 @@ gpui-agent close
 | GPUI | Feature | Patches |
 | --- | --- | --- |
 | Zed's GPUI from git | `zed` | `patches/gpui` |
-| `gpui-pre 0.3.9` (gpui-kit up to 0.8) | `gpui-pre-0-3-9` | `patches/gpui-pre-0.3.9` |
+| `gpui-pre 0.3.9` (gpui-kit 0.7.3 and 0.8.0) | `gpui-pre-0-3-9` | `patches/gpui-pre-0.3.9` |
 | `gpui-pre 0.3.15` (gpui-kit 0.12) | `gpui-pre-0-3-15` | `patches/gpui-pre-0.3.15` |
 
 ## Security
