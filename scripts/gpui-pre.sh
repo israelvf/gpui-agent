@@ -48,10 +48,10 @@ rsync -a --delete --exclude target "$repo/crates/protocol/" "$ws/crates/protocol
 cp "$repo/rust-toolchain.toml" "$ws/"
 # A gpui-pre consumer has no Zed checkout, so the scratch copies drop the `zed` choice.
 zed_deps='^(gpui|gpui_linux|gpui_platform) = '
-grep -vE "$zed_deps" "$repo/gpui/Cargo.toml" | sed "s/=0\\.3\\.9/=$pre_version/" >"$ws/gpui/Cargo.toml"
+grep -vE "$zed_deps" "$repo/gpui/Cargo.toml" | sed "s/>=0\\.3\\.9, <=0\\.3\\.15/=$pre_version/" >"$ws/gpui/Cargo.toml"
 printf '\n%s\n' "$patch_table" >>"$ws/gpui/Cargo.toml"
 for manifest in "$ws/gpui/gpui-agent/Cargo.toml" "$ws/gpui/testapp/Cargo.toml"; do
-  grep -vE "$zed_deps" "$manifest" | sed -e "s/=0\\.3\\.9/=$pre_version/" -e 's/^default = \["zed"\]/default = []/' -e 's/^zed = .*/zed = []/' >"$manifest.new"
+  grep -vE "$zed_deps" "$manifest" | sed -e "s/>=0\\.3\\.9, <=0\\.3\\.15/=$pre_version/" -e 's/^default = \["zed"\]/default = []/' -e 's/^zed = .*/zed = []/' >"$manifest.new"
   mv "$manifest.new" "$manifest"
 done
 
