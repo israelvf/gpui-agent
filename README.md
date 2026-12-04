@@ -92,10 +92,12 @@ git -C ../zed am "$PWD"/patches/gpui/*.patch
 gpui = { path = "../zed/crates/gpui" }
 ```
 
-On gpui-kit, or anything pinned to crates.io's `gpui-pre 0.3.9`: unpack `gpui-pre`,
-`gpui-pre-wgpu` and `gpui-pre-linux` 0.3.9, apply each crate's patch from
-[`patches/gpui-pre-0.3.9`](patches/gpui-pre-0.3.9), and point `[patch.crates-io]` at them.
-[`scripts/gpui-pre.sh`](scripts/gpui-pre.sh) does exactly this, checksums included. If your app
+On gpui-kit, or anything pinned to crates.io's `gpui-pre 0.3.9` or `0.3.15`: unpack `gpui-pre`,
+`gpui-pre-wgpu` and `gpui-pre-linux` at that version, apply each crate's patch from
+[`patches/gpui-pre-0.3.9`](patches/gpui-pre-0.3.9) or
+[`patches/gpui-pre-0.3.15`](patches/gpui-pre-0.3.15), and point `[patch.crates-io]` at them.
+[`scripts/gpui-pre.sh`](scripts/gpui-pre.sh) does exactly this, checksums included
+(`GPUI_PRE_VERSION=0.3.15 scripts/gpui-pre.sh <dir>` for the newer one; it needs Rust 1.100+). If your app
 already carries its own GPUI patches, apply these on top; `git apply -3` merges them.
 
 **2. Add the crate**, behind a feature so release builds never contain it:
@@ -108,7 +110,7 @@ agent = ["dep:gpui-agent", "gpui/test-support"]
 gpui-agent = { git = "https://github.com/wsp-labs/gpui-agent", optional = true, default-features = false, features = ["zed"] }
 ```
 
-Use the `gpui-pre-0-3-9` feature instead of `zed` on gpui-kit. Screenshots need GPUI's
+Use the `gpui-pre-0-3-9` or `gpui-pre-0-3-15` feature instead of `zed` on gpui-kit. Screenshots need GPUI's
 `test-support` feature (and `gpui_platform`'s, on Linux).
 
 **3. Start it:**
@@ -390,8 +392,9 @@ gpui-agent close
   focus handles with a text input. Tools can insert or replace the focused field's text. Linux
   windows get `render_to_image`, which macOS and Windows already had. A hook answers open and save
   panels.
-- **[`patches/gpui-pre-0.3.9`](patches/gpui-pre-0.3.9)**: the same changes for the published
-  `gpui-pre` crates that gpui-kit pins.
+- **[`patches/gpui-pre-0.3.9`](patches/gpui-pre-0.3.9)** and
+  **[`patches/gpui-pre-0.3.15`](patches/gpui-pre-0.3.15)**: the same changes for the published
+  `gpui-pre` crates that gpui-kit pins (0.3.15 is what gpui-kit 0.12 uses).
 - **[`gpui/gpui-agent`](gpui/gpui-agent)**: the in-app crate. Serves windows, the frame
   record, input, screenshots, recordings, actions, probes and file panels.
 - **[`crates/cli`](crates/cli)**: the `gpui-agent` command and its MCP server. No GPUI dependency.
@@ -412,7 +415,8 @@ gpui-agent close
 | GPUI | Feature | Patches |
 | --- | --- | --- |
 | Zed's GPUI from git | `zed` | `patches/gpui` |
-| `gpui-pre 0.3.9` (gpui-kit) | `gpui-pre-0-3-9` | `patches/gpui-pre-0.3.9` |
+| `gpui-pre 0.3.9` (gpui-kit up to 0.8) | `gpui-pre-0-3-9` | `patches/gpui-pre-0.3.9` |
+| `gpui-pre 0.3.15` (gpui-kit 0.12) | `gpui-pre-0-3-15` | `patches/gpui-pre-0.3.15` |
 
 ## Security
 

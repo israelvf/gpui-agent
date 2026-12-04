@@ -453,6 +453,8 @@ struct PrepaintState {
     selection: Option<PaintQuad>,
 }
 
+// gpui-pre 0.3.15 implements `IntoElement` for every `Element`.
+#[cfg(not(feature = "gpui-pre-0-3-15"))]
 impl IntoElement for TextElement {
     type Element = Self;
 

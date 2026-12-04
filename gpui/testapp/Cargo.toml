@@ -12,6 +12,7 @@ publish = false
 default = ["zed"]
 zed = ["dep:gpui", "dep:gpui_platform", "gpui-agent/zed"]
 gpui-pre-0-3-9 = ["dep:gpui-pre", "dep:gpui-pre-platform", "gpui-agent/gpui-pre-0-3-9"]
+gpui-pre-0-3-15 = ["dep:gpui-pre", "dep:gpui-pre-platform", "gpui-agent/gpui-pre-0-3-15"]
 
 [dependencies]
 gpui = { workspace = true, optional = true }
