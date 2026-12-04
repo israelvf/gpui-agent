@@ -97,7 +97,12 @@ On gpui-kit, or anything pinned to crates.io's `gpui-pre 0.3.9` or `0.3.15`: unp
 [`patches/gpui-pre-0.3.9`](patches/gpui-pre-0.3.9) or
 [`patches/gpui-pre-0.3.15`](patches/gpui-pre-0.3.15), and point `[patch.crates-io]` at them.
 [`scripts/gpui-pre.sh`](scripts/gpui-pre.sh) does exactly this, checksums included
-(`GPUI_PRE_VERSION=0.3.15 scripts/gpui-pre.sh <dir>` for the newer one; it needs Rust 1.100+). If your app
+(`GPUI_PRE_VERSION=0.3.15 scripts/gpui-pre.sh <dir>` for the newer one; it needs Rust 1.100+ and
+builds the scratch workspace with 1.100.1, overriding `rust-toolchain.toml`).
+
+Only 0.3.9 and 0.3.15 have patches. The manifests accept `>=0.3.9, <=0.3.15` so that your own
+`Cargo.lock` decides, but pin the exact version in your app (`gpui-pre = "=0.3.15"`): the versions in
+between (0.3.10 to 0.3.14) are not patched, and the patches for one version do not apply to another. If your app
 already carries its own GPUI patches, apply these on top; `git apply -3` merges them.
 
 **2. Add the crate**, behind a feature so release builds never contain it:

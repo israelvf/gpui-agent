@@ -46,6 +46,9 @@ mkdir -p "$ws/crates"
 rsync -a --delete --exclude target "$repo/gpui/" "$ws/gpui/"
 rsync -a --delete --exclude target "$repo/crates/protocol/" "$ws/crates/protocol/"
 cp "$repo/rust-toolchain.toml" "$ws/"
+# gpui-pre 0.3.15 needs Rust 1.100+ (str::trim_prefix); the repo pins an older toolchain, which
+# rust-toolchain.toml would otherwise force on the scratch workspace whatever the default is.
+[ "$pre_version" = 0.3.9 ] || sed -i 's/^channel = .*/channel = "1.100.1"/' "$ws/rust-toolchain.toml"
 # A gpui-pre consumer has no Zed checkout, so the scratch copies drop the `zed` choice.
 zed_deps='^(gpui|gpui_linux|gpui_platform) = '
 grep -vE "$zed_deps" "$repo/gpui/Cargo.toml" | sed "s/>=0\\.3\\.9, <=0\\.3\\.15/=$pre_version/" >"$ws/gpui/Cargo.toml"
